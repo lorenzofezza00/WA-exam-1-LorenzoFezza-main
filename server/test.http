@@ -1,0 +1,94 @@
+@APIURL=http://localhost:3000/api
+
+###
+GET {{APIURL}}/users HTTP/1.1
+
+###
+GET {{APIURL}}/title HTTP/1.1
+
+###
+PUT {{APIURL}}/title HTTP/1.1
+Content-Type: application/json
+
+{
+  "title": "CMSmall"
+}
+
+
+###
+GET {{APIURL}}/pages HTTP/1.1
+
+###
+GET {{APIURL}}/pages/6 HTTP/1.1
+
+###
+POST {{APIURL}}/pages HTTP/1.1
+content-type: application/json
+
+{
+  "pid": 7,
+  "title": "Mario Page",
+  "email": "mario.rossi@polito.it",
+  "creationDate": "2023-10-16",
+  "publicationDate": "2024-05-17"
+}
+
+###
+PUT {{APIURL}}/pages/5 HTTP/1.1
+Content-Type: application/json
+
+{
+  "pid": 5,
+  "title": "WebApp1",
+  "email": "mario.rossi@polito.it",
+  "creationDate": "2023-10-16",
+  "publicationDate": "2024-05-17"
+}
+
+###
+DELETE {{APIURL}}/pages/7 HTTP/1.1
+
+
+###
+GET {{APIURL}}/pages/6/blocks HTTP/1.1
+
+###
+POST {{APIURL}}/pages/6/blocks HTTP/1.1
+content-type: application/json
+
+{
+  "pid": 6,
+  "type": "image",
+  "content": "1.png",
+  "position": 3
+}
+
+###
+PUT {{APIURL}}/pages/6/blocks/32 HTTP/1.1
+content-type: application/json
+
+{
+  "bid": 32,
+  "pid": 6,
+  "type": "image",
+  "content": "1.png",
+  "position": 3
+}
+
+###
+DELETE {{APIURL}}/pages/6/blocks/31 HTTP/1.1
+
+###
+DELETE {{APIURL}}/pages/6/blocks HTTP/1.1
+
+###
+POST {{APIURL}}/sessions HTTP/1.1
+content-type: application/json
+
+{
+  "username": "admin@app.it",
+  "password": "password"
+}
+
+###
+GET  {{APIURL}}/sessions/current HTTP/1.1

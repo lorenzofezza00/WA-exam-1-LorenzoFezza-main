@@ -1,0 +1,77 @@
+-- database: c:\Users\Lorenzo Fezza\Desktop\CMSmall\exam-1-LorenzoFezza\server\tables.sqlite
+
+-- Use the ▷ button in the top right corner to run the entire file.
+DROP TABLE if exists users;
+DROP TABLE if exists pages;
+DROP TABLE if exists blocks;
+DROP TABLE if exists titles;
+CREATE TABLE users (
+                       email TEXT NOT NULL PRIMARY KEY,
+                       hash TEXT NOT NULL,
+                       salt TEXT NOT NULL,
+                       role TEXT NOT NULL
+);
+
+
+CREATE TABLE pages (
+                       pid INTEGER PRIMARY KEY,
+                       title TEXT NOT NULL,
+                       email INTEGER NOT NULL,
+                       creationDate TEXT NOT NULL,
+                       publicationDate TEXT,
+                       FOREIGN KEY (email) REFERENCES users(email)
+);
+
+
+CREATE TABLE blocks (
+                      bid INTEGER PRIMARY KEY AUTOINCREMENT,
+                      pid INTEGER NOT NULL,
+                      type TEXT NOT NULL,
+                      content TEXT,
+                      position INTEGER NOT NULL,
+                      FOREIGN KEY (pid) REFERENCES pages(pid)
+);
+
+CREATE TABLE titles (
+                       title TEXT NOT NULL PRIMARY KEY
+);
+
+
+INSERT INTO users (email, hash, salt, role) VALUES
+                                                 ('john.doe@polito.it', '42486ac41d2c47caf7615a6396ac1f7311cc9a4fb4312c990f5d1e61d7be83b7', '667960d55d0c21fb', 'Regular'),
+                                                 ('mario.rossi@polito.it', '6884f4d32850484efb4cd717f12c87d0f8ec992c0ed08fff633f2d0c68cde990', 'aa3a9b833f358139', 'Regular'),
+                                                 ('francesca@studenti.polito.it','e170485031bad11643ab94666acb7d2a887f3bcf4207f3ff216fcbbccfa8ace1', '005c5492aa8d8f4a', 'Regular' ),
+                                                 ('admin@app.it', '702728f08543f502fbe109d2d340a4d17494568ea6e78ca0bf62ffa65ccc6966', '35a888583673aedd', 'Admin');
+
+
+INSERT INTO pages (pid, title, email, creationDate, publicationDate) VALUES
+                                                                                  (1, 'Enjoy Learning !', 'john.doe@polito.it', '2023-10-16', '2023-05-17' ),
+                                                                                  (2, 'Hacker','john.doe@polito.it', '2023-10-16', NULL ),
+                                                                                  (3, 'Web Application Exam', 'mario.rossi@polito.it', '2023-10-16', '2023-05-17' ),
+                                                                                  (4, 'My Computer','mario.rossi@polito.it', '2023-10-16', '2024-05-17' ),
+                                                                                  (5, 'Happy Birthday', 'john.doe@polito.it', '2023-10-16', NULL ),
+                                                                                  (6, 'Life','mario.rossi@polito.it', '2023-10-16', '2024-05-17' )
+                                                                                  ;
+
+
+INSERT INTO blocks (pid, type, content, position) VALUES
+                                                      (1, 'header', 'I really like learning new things', 0),
+                                                      (2, 'header', 'I am not a hacker!', 0),
+                                                      (3, 'header', 'This is my WebApp1 Exam', 0),
+                                                      (4, 'header', 'I like my computer', 0),
+                                                      (5, 'header', 'My Party', 0),
+                                                      (6, 'header', 'Every day I live my life', 0),
+                                                      (1, 'paragraph', 'I am always learning from this amazing life', 1),
+                                                      (2, 'paragraph', 'I am peaceful and balanced', 1),
+                                                      (3, 'paragraph', 'It is the first time here for me', 1),
+                                                      (4, 'paragraph', 'She tried to abandon me but luckily thanks she is still here', 1),
+                                                      (5, 'paragraph', 'My birthday party was amazing', 1),
+                                                      (6, 'paragraph', 'I really enjoy living my life', 1),
+                                                      (1, 'image', '1.png', 2),
+                                                      (2, 'image', '2.png', 2),
+                                                      (3, 'image', '4.png', 2),
+                                                      (4, 'image', '6.png', 2),
+                                                      (5, 'image', '5.png', 2),
+                                                      (6, 'image', '3.png', 2);
+
+INSERT INTO titles (title) VALUES ('CMSmall');
